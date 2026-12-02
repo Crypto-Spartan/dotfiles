@@ -155,7 +155,7 @@ return {
             [vim.diagnostic.severity.ERROR] = '󰅚 ',
             [vim.diagnostic.severity.WARN]  = '󰀪 ',
             [vim.diagnostic.severity.INFO]  = '󰋽 ',
-            [vim.diagnostic.severity.HINT]  = '󰌶 ',
+            [vim.diagnostic.severity.HINT]  = '󰌶 '
         }
         vim.diagnostic.config({
             severity_sort = true,
@@ -163,20 +163,20 @@ return {
                 severity = { min = vim.diagnostic.severity.WARN }
             },
             signs = vim.g.have_nerd_font and {
-                text = diagnostic_icons,
+                text = diagnostic_icons
             } or {},
             virtual_text = {
                 severity = { min = vim.diagnostic.severity.WARN },
                 current_line = false,
                 source = 'if_many',
-                spacing = 2,
+                spacing = 2
             },
             float = {
                 scope = 'line',
                 severity = { min = vim.diagnostic.severity.HINT },
                 prefix = vim.g.have_nerd_font and function(diagnostic, i)
                     return ('%d: %s'):format(i, diagnostic_icons[diagnostic.severity])
-                end,
+                end or nil,
                 border = 'rounded',
                 source = 'if_many'
             }
