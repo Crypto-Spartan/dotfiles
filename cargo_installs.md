@@ -17,6 +17,7 @@ cargo install $(cargo install --list | rg '(?-u)^([a-z0-9_-]+) v[^:[:space:]]+:$
 - delta
 - mprocs
 - tokei
+- tree-sitter-cli
 - xan
 - zellij
 - zoxide
