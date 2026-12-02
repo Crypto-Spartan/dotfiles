@@ -1,0 +1,5 @@
+git:
+  diffRenderers:
+    - colorArg: always
+      type: rawGit
+    - command: delta --dark --paging=never --line-numbers --side-by-side --true-color=always
