@@ -14,7 +14,7 @@ local luals_config = {
             completion = { callSnippet = 'Replace' },
             diagnostics = {
                 -- disable = { 'missing-fields' }, -- ignore LuaLS's noisy `missing-fields` warnings
-                globals = { 'vim', 'require' },
+                globals = { 'vim', 'require' }
             },
             workspace = {
                 -- make LSP aware of runtime files
