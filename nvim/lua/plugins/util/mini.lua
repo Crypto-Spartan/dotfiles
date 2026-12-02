@@ -131,7 +131,7 @@ local function get_filesize_oil(trunc_width, timeout)
 
             local str_joined
             if not vim.tbl_isempty(non_empty_strs) then
-                str_joined = vim.custom_fn.string_join(non_empty_strs, ', ')
+                str_joined = vim.custom_fn.string.join(non_empty_strs, ', ')
             else
                 str_joined = 'empty'
             end

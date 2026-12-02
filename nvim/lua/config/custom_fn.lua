@@ -138,19 +138,19 @@ CF.round_to_int = function(n)
 end
 
 -- strings ---------------------------------------------------------------------
-CF.string_contains = function(str, sub)
+CF.string.contains = function(str, sub)
     return str:find(sub, 1, true) ~= nil
 end
 
-CF.string_startswith = function(str, start)
+CF.string.startswith = function(str, start)
     return str:sub(1, #start) == start
 end
 
-CF.string_endswith = function(str, ending)
+CF.string.endswith = function(str, ending)
     return ending == '' or str:sub(-#ending) == ending
 end
 
-CF.string_replace = function(str, old, new)
+CF.string.replace = function(str, old, new)
     vim.validate('str', str, 'string')
     vim.validate('old', old, 'string')
     vim.validate('new', new, 'string')
@@ -173,12 +173,12 @@ CF.string_replace = function(str, old, new)
     return s
 end
 
-CF.string_insert = function(str, pos, text)
+CF.string.insert = function(str, pos, text)
     return str:sub(1, pos - 1) .. text .. str:sub(pos)
 end
 
 -- sep is optional, will split on whitespace by default
-CF.string_split = function(input_str, sep)
+CF.string.split = function(input_str, sep)
     vim.validate('input_str', input_str, 'string')
     if sep == nil then
         sep = '%s'
@@ -195,7 +195,7 @@ CF.string_split = function(input_str, sep)
 end
 
 -- sep is optional
-CF.string_join = function(str_list, sep)
+CF.string.join = function(str_list, sep)
     vim.validate('str_list', str_list, 'table')
     if sep == nil then
         sep = ''
@@ -214,8 +214,8 @@ CF.string_join = function(str_list, sep)
 end
 
 -- string interpolation
--- usage: CF.string_interp('Hello {x}', { x = 'world' })
-CF.string_interp = function(str, vars)
+-- usage: CF.string.interp('Hello {x}', { x = 'world' })
+CF.string.interp = function(str, vars)
     vim.validate('str', str, 'string')
     vim.validate('vars', vars, 'table')
 

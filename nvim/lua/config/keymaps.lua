@@ -64,10 +64,10 @@ local function get_paste_str(cword)
     local filetype = vim.bo.filetype
     local paste_str
     if filetype == 'lua' then
-        cword = custom_fn.string_replace(cword, [[']], [["]])
+        cword = custom_fn.string.replace(cword, [[']], [["]])
         paste_str = "print('"..cword..": '..vim.inspect("..cword.."))"
     elseif filetype == 'python' then
-        cword = custom_fn.string_replace(cword, [[']], [["]])
+        cword = custom_fn.string.replace(cword, [[']], [["]])
         paste_str = "print(f'{"..cword.." = }')"
     elseif filetype == 'rust' then
         paste_str = 'dbg!(&'..cword..');'
@@ -75,7 +75,7 @@ local function get_paste_str(cword)
         paste_str = 'fmt.Println("'..cword..':", '..cword..')'
     elseif filetype == 'sh' then
         local mode = vim.fn.mode()
-        if custom_fn.string_contains(cword, '"') then
+        if custom_fn.string.contains(cword, '"') then
             paste_str = 'echo $('..cword..')'
         elseif mode == 'n' then
             paste_str = 'echo "$'..cword..'"'
@@ -120,7 +120,7 @@ local function vmode_search_and_replace()
     local sep
     local broke_loop = false
     for _, check_sep in ipairs(sed_separators) do
-        if not custom_fn.string_contains(selection_esc, check_sep) then
+        if not custom_fn.string.contains(selection_esc, check_sep) then
             sep = check_sep
             broke_loop = true
             break

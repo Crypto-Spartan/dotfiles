@@ -563,7 +563,7 @@ return {
                     horizontal = { width = 0.9 },
                     vertical = { width = 0.9 },
                 },
-                vimgrep_arguments = vim.custom_fn.string_split(vim.o.grepprg)
+                vimgrep_arguments = vim.custom_fn.string.split(vim.o.grepprg)
             },
             pickers = {
                 colorscheme = {
