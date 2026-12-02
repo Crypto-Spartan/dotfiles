@@ -24,7 +24,7 @@ return {
         default_file_explorer = true,
         keymaps = {
             ['<leader>l'] = { 'actions.refresh' },
-            ['<bs>'] = 'actions.parent',
+            ['<bs>'] =  { 'actions.parent' },
             ['<C-c>'] = { '<nop>', desc = 'Same as <esc>' },
             ['<C-s>'] = { vim.cmd.write, desc = 'Save the buffer' },
             ['<C-h>'] = { '<C-w><C-h>', desc = 'Move focus to the left window' },
