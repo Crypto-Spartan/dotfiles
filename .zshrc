@@ -5,9 +5,16 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+# disable flow control
+# <C-S> normally pauses terminal output
+# <C-Q> resumes it
+# this line makes <C-S> & <C-Q> pass through normally instead
+[[ -t 0 ]] && stty -ixon
+
 for file in ~/.dotfiles/.{exports,}; do
-    [ -r $file ] && [ -f $file ] && source $file
+    [ -r "$file" ] && [ -f "$file" ] && source "$file"
 done
+unset file
 
 # HISTSIZE set in .exports
 export SAVEHIST=$HISTSIZE
@@ -125,7 +132,7 @@ alias -- -='z -'
 alias aliases='als'
 
 for file in ~/.dotfiles/.{aliases,}; do
-    [ -r $file ] && [ -f $file ] && source $file
+    [[ -r "$file" ]] && [[ -f "$file" ]] && source "$file"
 done
 unset file
 
