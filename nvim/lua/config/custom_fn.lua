@@ -138,6 +138,8 @@ CF.round_to_int = function(n)
 end
 
 -- strings ---------------------------------------------------------------------
+CF.string = {}
+
 CF.string.contains = function(str, sub)
     return str:find(sub, 1, true) ~= nil
 end
