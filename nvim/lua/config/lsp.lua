@@ -5,7 +5,7 @@ end
 local base_capabilities = vim.lsp.protocol.make_client_capabilities()
 local custom_capabilities = {
     textDocument = {
-        semanticTokens {
+        semanticTokens = {
             multilineTokenSupport = true
         }
     },
@@ -16,7 +16,7 @@ local custom_capabilities = {
     }
 }
 local capabilities = vim.tbl_deep_extend('force', base_capabilities, custom_capabilities)
-vim.lsp.config('*' {
+vim.lsp.config('*', {
     capabilities = capabilities,
     root_markers = { '.git' }
 })
@@ -33,7 +33,7 @@ vim.keymap.del('n', 'grx')          -- vim.lsp.codelens.run()
 vim.keymap.del('n', 'gO')           -- vim.lsp.buf.document_symbol()
 
 local function lsp_keymap(keys, func, desc, opts)
-    local keymap_opts = { desc = 'LSP: '..desc }
+    local keymap_opts = { desc = 'LSP: ' .. desc }
     local mode
     if opts ~= nil then
         local bufnr = vim.tbl_get(opts, 'bufnr')
@@ -120,7 +120,7 @@ vim.api.nvim_create_user_command(
 local function lsp_stop(client_names)
     if client_names == nil or #client_names == 0 then
         client_names = vim.iter(vim.lsp.get_clients())
-            :map(function(config) return config.name end)
+            :map(function(client) return client.name end)
             :totable()
     end
     vim.validate('client_names', client_names, 'table')
@@ -155,7 +155,7 @@ vim.api.nvim_create_user_command(
 local function lsp_restart(client_names)
     if client_names == nil or #client_names == 0 then
         client_names = vim.iter(vim.lsp.get_clients())
-            :map(function(config) return config.name end)
+            :map(function(client) return client.name end)
             :totable()
     end
     vim.validate('client_names', client_names, 'table')
@@ -284,12 +284,12 @@ vim.api.nvim_create_autocmd('LspAttach', {
         )
 
         -- Rename the variable under your cursor
-        --  Most Language Servers support renaming across files, etc
-        lsp_keymap('<leader>lr', vim.lsp.buf.rename, 'Rename')
+        --  Most LSPs support renaming across files, etc
+        lsp_keymap('<leader>lr', vim.lsp.buf.rename, 'Rename', { bufnr = bufnr })
 
         -- Execute a code action, usually your cursor needs to be on top of an error
         --  or a suggestion from your LSP for this to activate
-        lsp_keymap('<leader>la', vim.lsp.buf.code_action, 'Action', {'n','x'})
+        lsp_keymap('<leader>la', vim.lsp.buf.code_action, 'Action', { bufnr = bufnr, mode = {'n','x'} })
 
         local client = assert(vim.lsp.get_client_by_id(event.data.client_id))
         -- The following two autocommands are used to highlight references of the
@@ -350,7 +350,7 @@ local diagnostic_icons = {
     [vim.diagnostic.severity.ERROR] = '󰅚 ',
     [vim.diagnostic.severity.WARN]  = '󰀪 ',
     [vim.diagnostic.severity.INFO]  = '󰋽 ',
-    [vim.diagnostic.severity.HINT]  = '󰌶 ',
+    [vim.diagnostic.severity.HINT]  = '󰌶 '
 }
 vim.diagnostic.config({
     severity_sort = true,
@@ -358,13 +358,13 @@ vim.diagnostic.config({
         severity = { min = vim.diagnostic.severity.WARN }
     },
     signs = vim.g.have_nerd_font and {
-        text = diagnostic_icons,
+        text = diagnostic_icons
     } or {},
     virtual_text = {
         severity = { min = vim.diagnostic.severity.WARN },
         current_line = false,
         source = 'if_many',
-        spacing = 2,
+        spacing = 2
     },
     float = {
         scope = 'line',
