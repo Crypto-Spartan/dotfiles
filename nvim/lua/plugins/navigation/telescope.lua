@@ -177,7 +177,7 @@ return {
                     map('i', '<c-space>', ts_actions().to_fuzzy_refine)
                     return true
                 end,
-                push_cursor_on_edit = true,
+                push_cursor_on_edit = true
             })
             :find()
         end
@@ -300,6 +300,7 @@ return {
                             local actions = require('telescope.actions')
                             local action_set = require('telescope.actions.set')
                             local action_state = require('telescope.actions.state')
+                            -- local utils = require('telescope.utils') <- this was in work dotfiles, unsure which i need
                             local utils = require('telescope.actions.utils')
                             action_set.select:replace(function(_, cmd)
                                 local selection = action_state.get_selected_entry()
@@ -500,6 +501,7 @@ return {
                 desc = 'Resume (Telescope)'
             },
             {
+                -- swapped with sW at work
                 '<leader>sw',
                 function()
                     local path = vim.custom_fn.get_buf_cwd()
@@ -514,6 +516,7 @@ return {
                 mode = {'n','v'}
             },
             {
+                -- swapped with sw at work
                 '<leader>sW',
                 function()
                     local path = vim.custom_fn.get_nvim_cwd()
@@ -526,7 +529,7 @@ return {
                 end,
                 desc = 'Grep current Word (nvim root dir)',
                 mode = {'n','v'}
-            },
+            }
         }
     end,
     config = function()
